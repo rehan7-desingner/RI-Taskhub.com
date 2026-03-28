@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK-TaskHub Pro | Absolute Final 100%</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <!-- AUTH TERMINAL: 100% STABLE -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="auth-logo">📈</div>
+            <h1 id="auth-title">RK-TaskHub Pro</h1>
+            <p class="auth-label">Initialize Your Hub Terminal</p>
+            
+            <div id="profile-setup-container">
+                <form id="setup-form">
+                    <div class="field">
+                        <label>Identity Name</label>
+                        <input type="text" id="setup-name" placeholder="Enter Your Name" required>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label>Gender</label>
+                            <select id="setup-gender" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Age</label>
+                            <input type="number" id="setup-age" placeholder="Age" min="1" max="120" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Launch Hub Portal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP: ULTIMATE PRO INTERFACE -->
+    <div id="main-app" class="app-container" style="display:none;">
+        <header class="header">
+            <div class="logo">
+                <span class="hub-icon">RK</span>
+                <h1>RK-TaskHub Pro</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-toggle">☀️</button>
+            </div>
+        </header>
+
+        <!-- STANDARD TABS -->
+        <nav class="pro-nav">
+            <button class="nav-tab active" data-view="hub">🏠 Hub</button>
+            <button class="nav-tab" data-view="calendar">🗓️ Calendar</button>
+            <button class="nav-tab" data-view="progress">📈 Progress</button>
+            <button class="nav-tab" data-view="profile">👤 Identity</button>
+        </nav>
+
+        <!-- Dynamic Status Section -->
+        <section class="dashboard-top">
+            <div class="welcome-row">
+                <div class="greeting">
+                    <h2 id="greeting-text">Welcome, RK</h2>
+                    <p id="live-time" class="neon-clock">00:00:00</p>
+                </div>
+                <div class="streak-badge">
+                    <span>⚡</span> <span id="streak-val">0 Pulse</span>
+                </div>
+            </div>
+            <div class="market-quote">
+                <p id="quote-line">"Preparation meets opportunity in the hub."</p>
+            </div>
+        </section>
+
+        <!-- VIEW: HUB (MAIN TASK LIST) -->
+        <section id="view-hub" class="tab-view active">
+            <div class="action-bar">
+                <button id="add-task-btn" class="btn-neon-hub">+ Plan New Objective</button>
+            </div>
+            <div class="controls">
+                <input type="text" id="search-input" placeholder="Execute search..." class="hub-search">
+                <div class="filter-group">
+                    <button class="f-pill active" data-filter="all">Total</button>
+                    <button class="f-pill" data-filter="active">Active</button>
+                    <button class="f-pill" data-filter="done">Resolved</button>
+                </div>
+            </div>
+            <div id="task-list" class="task-list"></div>
+            <!-- Empty State (Sibling to List) -->
+            <div id="empty-state" class="empty-state">
+                <span class="emoji">☕</span>
+                <p>No active directives, RK. Time to plan.</p>
+            </div>
+        </section>
+
+        <!-- VIEW: CALENDAR -->
+        <section id="view-calendar" class="tab-view">
+            <div class="calendar-card">
+                <div class="cal-nav">
+                    <button id="prev-month">&lt;</button>
+                    <h3 id="calendar-month">Month Year</h3>
+                    <button id="next-month">&gt;</button>
+                </div>
+                <div class="cal-days">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="calendar-grid" class="cal-grid"></div>
+            </div>
+        </section>
+
+        <!-- VIEW: PROGRESS (CHARTS) -->
+        <section id="view-progress" class="tab-view">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <label>Success Rate</label>
+                    <div class="val neon-green" id="stat-rate">0%</div>
+                </div>
+                <div class="stat-card">
+                    <label>Trades Closed</label>
+                    <div class="val" id="stat-done">0</div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Performance Potential</h3>
+                    <div class="chart-tabs">
+                        <button class="c-tab active" data-range="daily">Day</button>
+                        <button class="c-tab" data-range="monthly">Month</button>
+                    </div>
+                </div>
+                <div class="chart-canvas">
+                    <!-- CRITICAL FIX: ViewBox for 100% SVG Visibility -->
+                    <svg id="trading-chart" viewBox="0 0 100 100" preserveAspectRatio="none" class="trading-chart-svg"></svg>
+                    <div id="chart-labels" class="chart-labels"></div>
+                    <div id="chart-fallback" class="fallback-msg" style="display:none;">Add & Resolve a directive to see trend...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: IDENTITY -->
+        <section id="view-profile" class="tab-view">
+            <div class="profile-card">
+                <h3>Hub Identity Settings</h3>
+                <div class="field">
+                    <label>ID Handle (Name)</label>
+                    <input type="text" id="profile-name" placeholder="E.g. RK-Prime">
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Gender</label>
+                        <select id="profile-gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Age</label>
+                        <input type="number" id="profile-age" placeholder="Age">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Productivity Objective</label>
+                    <textarea id="profile-goal" placeholder="E.g. Achieve 100% daily growth..."></textarea>
+                </div>
+                <button id="save-profile" class="btn btn-primary btn-block">Sync Identity Profile</button>
+                
+                <hr class="neon-divider">
+                
+                <h3>History Terminal</h3>
+                <div class="data-actions">
+                    <button id="export-txt" class="btn-tool">Export TXT 로그</button>
+                    <button id="backup-json" class="btn-tool highlight">Save Portal Backup</button>
+                    <div class="restore-zone">
+                        <label for="restore-json" class="btn-tool">Restore Portal Backup</label>
+                        <input type="file" id="restore-json" style="display:none;" accept=".json">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TASK MODAL -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-head">
+                <h2 id="modal-title">New Plan</h2>
+                <button id="close-modal" class="btn-close">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="edit-id">
+                <div class="field">
+                    <label>Objective Directive</label>
+                    <input type="text" id="task-title" placeholder="Focus on..." required autofocus>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Target Date</label>
+                        <input type="date" id="task-date" required>
+                    </div>
+                    <div class="field">
+                        <label>Alarm Local Time</label>
+                        <input type="time" id="task-time" required>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Velocity (Priority)</label>
+                        <select id="task-priority">
+                            <option value="high">High Velocity (Red)</option>
+                            <option value="medium" selected>Standard Hub (Orange)</option>
+                            <option value="low">Low Velocity (Green)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Hub Category</label>
+                        <select id="task-category">
+                            <option value="Work">🏢 Professional</option>
+                            <option value="Personal">🧘 Development</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="submit-btn" class="btn btn-primary btn-block">Execute Directive</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ALARM BELL OVERLAY -->
+    <div id="alarm-overlay" class="alarm-overlay" style="display:none;">
+        <div class="alarm-center">
+            <div class="alarm-bell-icon pulse">🔔</div>
+            <h2 id="alarm-task-header">DEADLINE ALERT!</h2>
+            <p id="alarm-task-msg">Directive Time Reached.</p>
+            <button id="dismiss-alarm" class="btn-alarm-dismiss">Dismiss Protocol</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS SPLASH -->
+    <div id="success-splash" class="success-splash" style="display:none;">
+        <div class="splash-box">
+            <div class="success-text">WELL DONE!</div>
+            <div class="success-sub">Trade Successfully Closed</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
